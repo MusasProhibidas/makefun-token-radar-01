@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which protocol's token would be worth the most?</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">TOKEN LAUNCH RADAR &middot; DEFI DATA 14 NOV 2026</p>
+  <h1>Which protocol&rsquo;s token would be worth the most?</h1>
+  <p class="lede"><strong id="stat-rows">198</strong> protocols that could still launch a token, ranked by implied launch value &mdash; each with the concrete steps to farm it before any launch.</p>
+</header>
+
+<section class="stats" id="stats" aria-label="Board summary"></section>
+
+<section class="spotlight" id="spotlight" aria-label="Top three protocols"></section>
+
+<section class="filters" aria-label="Filters">
+  <input id="search" type="search" placeholder="Search a protocol by name&hellip;" autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <label class="toggle"><input type="checkbox" id="watchlist-only"> Watchlist only (40)</label>
+  <select id="chain-filter" aria-label="Filter by chain"></select>
+</section>
+
+<p class="count" id="count"></p>
+
+<main id="view"></main>
+
+<footer>
+  <h2>How the ranking is worked out</h2>
+  <p>Implied value = TVL &times; category multiple &times; growth &times; chain breadth &times; age. The category multiple is the median market-cap/TVL ratio of token-bearing protocols in the same category in this snapshot (global median 0.21&times; when a category has too few peers). Growth is the 7-day TVL change, clamped to &minus;25%…+40%. Breadth adds 4% per extra chain, up to 24%. Age adds up to 3% for protocols tracked two years or more. The board is the model&rsquo;s claim, not a prediction that a token will launch.</p>
+  <p>Source: a sealed DefiLlama protocols snapshot fetched 14 Nov 2026 (758 protocols at or above $5M TVL; the 40-protocol watchlist is the no-token protocols at or above the $50M floor). &ldquo;Records no token&rdquo; means the record carries no token &mdash; never that the protocol has none.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
